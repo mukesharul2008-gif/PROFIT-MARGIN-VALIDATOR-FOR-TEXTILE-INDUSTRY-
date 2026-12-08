@@ -1,0 +1,694 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Textile Management System</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Times New Roman", serif;
+    text-align: center;
+    color: white;
+    background-image: url("textile-background-new.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+}
+
+.page {
+    display: none;
+    min-height: 100vh;
+    padding: 30px 15px;
+    background-image:
+        linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)),
+        url("textile-background-new.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+#home {
+    display: block;
+    padding-top: 120px;
+}
+
+.box {
+    background-color: rgba(35,30,24,0.78);
+    width: 550px;
+    max-width: 90%;
+    margin: 20px auto;
+    padding: 25px;
+    border-radius: 12px;
+}
+
+h1 {
+    color: white;
+    font-size: 34px;
+}
+
+h2, p {
+    color: white;
+}
+
+p {
+    font-size: 18px;
+}
+
+input, select {
+    background-color: rgba(45,40,34,0.88);
+    color: white;
+    padding: 10px;
+    margin: 8px;
+    width: 250px;
+    max-width: 90%;
+    border: 1px solid white;
+}
+
+input::placeholder {
+    color: #f2eee8;
+}
+
+button {
+    background-color: #665744;
+    color: white;
+    padding: 12px 22px;
+    border: 1px solid white;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 8px;
+    border-radius: 5px;
+}
+
+button:hover {
+    background-color: #40372d;
+}
+
+.fabric-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.fabric-card {
+    background-color: rgba(35,30,24,0.85);
+    width: 220px;
+    padding: 12px;
+    border-radius: 10px;
+}
+
+.fabric-card img {
+    width: 190px;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.result {
+    background-color: rgba(35,30,24,0.88);
+    color: white;
+    border: 1px solid white;
+    padding: 15px;
+    display: inline-block;
+    line-height: 1.8;
+}
+
+.policy {
+    color: white;
+}
+
+.decision {
+    color: white;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+@media(max-width:600px) {
+    h1 {
+        font-size: 26px;
+    }
+
+    .box {
+        width: 95%;
+    }
+
+    .fabric-card {
+        width: min(220px, 90%);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 HOME -->
+<div id="home" class="page">
+    <div class="box">
+        <h1>WELCOME TO TEXTILE MANAGEMENT</h1>
+        <h2>Textile Order Profit Margin Validator</h2>
+        <p>
+            A simple system to manage textile orders
+            and calculate business profit margins.
+        </p>
+
+        <button onclick="showPage('login')">
+            Get Started
+        </button>
+    </div>
+</div>
+
+<!-- PAGE 2 USER LOGIN -->
+<div id="login" class="page">
+    <div class="box">
+        <h1>User Login</h1>
+        <p>Please login to continue</p>
+
+        <input type="text" id="username"
+        placeholder="Enter Username">
+        <br>
+
+        <input type="password" id="password"
+        placeholder="Enter Password">
+        <br><br>
+
+        <button onclick="login()">Login</button>
+        <button onclick="showPage('home')">Back</button>
+    </div>
+</div>
+
+<!-- PAGE 3 SELLER DETAILS -->
+<div id="seller" class="page">
+    <div class="box">
+        <h1>Seller Details</h1>
+        <p>Enter your business information</p>
+
+        <input type="text" id="sellerName"
+        placeholder="Seller Name">
+        <br>
+
+        <input type="text" id="shopName"
+        placeholder="Shop Name">
+        <br>
+
+        <input type="tel" id="phone"
+        placeholder="Contact Number">
+        <br>
+
+        <input type="text" id="location"
+        placeholder="Shop Location">
+        <br>
+
+        <button onclick="goToFabrics()">Next</button>
+        <button onclick="showPage('login')">Back</button>
+    </div>
+</div>
+
+<!-- PAGE 4 FABRIC TYPES -->
+<div id="fabrics" class="page">
+
+    <h1>Types of Fabrics Available</h1>
+    <p>Select the fabric used for your order</p>
+
+    <div class="fabric-container">
+
+        <!-- COTTON -->
+        <div class="fabric-card">
+            <img class="fabric-photo"
+            data-file="pexels-anna-maxelante-1596256-8774406"
+            src="pexels-anna-maxelante-1596256-8774406.jpg"
+            alt="Cotton fabric">
+
+            <h2>Cotton</h2>
+            <p>Soft and comfortable fabric.</p>
+
+            <button onclick="selectFabric('Cotton')">
+                Select
+            </button>
+        </div>
+
+        <!-- SILK -->
+        <div class="fabric-card">
+            <img class="fabric-photo"
+            data-file="pexels-gabby-k-7794260"
+            src="pexels-gabby-k-7794260.jpg"
+            alt="Silk fabric">
+
+            <h2>Silk</h2>
+            <p>Smooth and premium fabric.</p>
+
+            <button onclick="selectFabric('Silk')">
+                Select
+            </button>
+        </div>
+
+        <!-- LINEN -->
+        <div class="fabric-card">
+            <img class="fabric-photo"
+            data-file="pexels-thepaintedsquare-11098224"
+            src="pexels-thepaintedsquare-11098224.jpg"
+            alt="Linen fabric">
+
+            <h2>Linen</h2>
+            <p>Lightweight natural fabric.</p>
+
+            <button onclick="selectFabric('Linen')">
+                Select
+            </button>
+        </div>
+
+        <!-- POLYESTER -->
+        <div class="fabric-card">
+            <img class="fabric-photo"
+            data-file="pexels-kassiamelox-14268519"
+            src="pexels-kassiamelox-14268519.jpg"
+            alt="Polyester fabric">
+
+            <h2>Polyester</h2>
+            <p>Durable synthetic fabric.</p>
+
+            <button onclick="selectFabric('Polyester')">
+                Select
+            </button>
+        </div>
+
+        <!-- DENIM -->
+        <div class="fabric-card">
+            <img class="fabric-photo"
+            data-file="pexels-karola-g-4210863"
+            src="pexels-karola-g-4210863.jpg"
+            alt="Denim fabric">
+
+            <h2>Denim</h2>
+            <p>Strong fabric used for jeans.</p>
+
+            <button onclick="selectFabric('Denim')">
+                Select
+            </button>
+        </div>
+
+    </div>
+
+    <p id="selectedFabric">
+        Selected Fabric: None
+    </p>
+
+    <button onclick="showPage('seller')">Back</button>
+    <button onclick="showPage('order')">Next</button>
+
+</div>
+
+<!-- PAGE 5 ORDER DETAILS -->
+<div id="order" class="page">
+    <div class="box">
+        <h1>Order Details</h1>
+        <p>Enter customer and order information</p>
+
+        <input type="text" id="customer"
+        placeholder="Customer Name">
+        <br>
+
+        <input type="text" id="orderNo"
+        placeholder="Order Number">
+        <br>
+
+        <input type="number" id="quantity"
+        placeholder="Quantity (pieces)">
+        <br>
+
+        <button onclick="showPage('fabrics')">Back</button>
+        <button onclick="showPage('wastage')">Next</button>
+    </div>
+</div>
+
+<!-- PAGE 6 FABRIC WASTAGE -->
+<div id="wastage" class="page">
+    <div class="box">
+        <h1>Fabric Wastage Details</h1>
+        <p>Enter fabric cost and wastage information</p>
+
+        <input type="number" id="fabric"
+        placeholder="Fabric Cost Per Piece (Rs)">
+        <br>
+
+        <input type="number" id="wastageValue"
+        placeholder="Fabric Wastage (%)">
+        <br>
+
+        <button onclick="showPage('order')">Back</button>
+        <button onclick="showPage('costs')">Next</button>
+    </div>
+</div>
+
+<!-- PAGE 7 OTHER COSTS -->
+<div id="costs" class="page">
+    <div class="box">
+        <h1>Production Cost Details</h1>
+        <p>Enter other production costs</p>
+
+        <input type="number" id="selling"
+        placeholder="Selling Price Per Piece (Rs)">
+        <br>
+
+        <input type="number" id="labour"
+        placeholder="Labour Cost Per Piece (Rs)">
+        <br>
+
+        <input type="number" id="packaging"
+        placeholder="Packaging Cost Per Piece (Rs)">
+        <br>
+
+        <input type="number" id="transport"
+        placeholder="Transport Cost Per Piece (Rs)">
+        <br>
+
+        <button onclick="showPage('wastage')">Back</button>
+        <button onclick="prepareCalculation()">Next</button>
+    </div>
+</div>
+
+<!-- PAGE 8 PROFIT CALCULATOR -->
+<div id="calculator" class="page">
+
+    <h1>Textile Order Profit Margin Validator</h1>
+
+    <div class="box">
+        <h2>Order Summary</h2>
+        <p id="summary"></p>
+
+        <p class="policy">
+            Policy: Accept if margin is 15% or more.
+            Reject if margin is below 8%.
+        </p>
+
+        <button onclick="calculate()">
+            Calculate Profit
+        </button>
+
+        <h2>Result</h2>
+
+        <div class="result" id="result">
+            Enter details and click Calculate.
+        </div>
+
+        <p class="decision" id="decision"></p>
+
+        <button onclick="showPage('costs')">Back</button>
+        <button onclick="logout()">Logout</button>
+    </div>
+</div>
+
+<!-- JAVASCRIPT -->
+<script>
+
+// LOAD FABRIC PHOTOS
+// Supports JPG, JPEG, PNG and WEBP extensions.
+
+document.querySelectorAll(".fabric-photo").forEach(function(img) {
+
+    var baseName = img.getAttribute("data-file");
+
+    var extensions = ["jpg", "jpeg", "png", "webp"];
+
+    var current = 0;
+
+    img.onerror = function() {
+
+        current++;
+
+        if(current < extensions.length) {
+
+            img.src = baseName + "." + extensions[current];
+
+        } else {
+
+            img.alt = "Image not found: " + baseName;
+
+            img.style.background = "rgba(255,255,255,0.2)";
+        }
+    };
+});
+
+
+// PAGE NAVIGATION
+
+function showPage(pageId) {
+
+    var pages = document.getElementsByClassName("page");
+
+    for(var i = 0; i < pages.length; i++) {
+
+        pages[i].style.display = "none";
+    }
+
+    document.getElementById(pageId).style.display = "block";
+}
+
+
+// LOGIN FUNCTION
+
+function login() {
+
+    var user = document.getElementById("username").value;
+
+    var pass = document.getElementById("password").value;
+
+    if(user === "" || pass === "") {
+
+        alert("Please enter username and password");
+
+    } else {
+
+        showPage("seller");
+    }
+}
+
+
+// SELLER DETAILS CHECK
+
+function goToFabrics() {
+
+    var name = document.getElementById("sellerName").value;
+
+    var shop = document.getElementById("shopName").value;
+
+    var phone = document.getElementById("phone").value;
+
+    if(name === "" || shop === "" || phone === "") {
+
+        alert("Please enter seller details");
+
+    } else {
+
+        showPage("fabrics");
+    }
+}
+
+
+// FABRIC SELECTION
+
+var selectedFabric = "None";
+
+function selectFabric(name) {
+
+    selectedFabric = name;
+
+    document.getElementById("selectedFabric").innerHTML =
+    "Selected Fabric: " + selectedFabric;
+}
+
+
+// CHECK DETAILS BEFORE CALCULATION
+
+function prepareCalculation() {
+
+    var selling = Number(document.getElementById("selling").value);
+
+    var labour = Number(document.getElementById("labour").value);
+
+    var packaging = Number(document.getElementById("packaging").value);
+
+    var transport = Number(document.getElementById("transport").value);
+
+    if(
+        selling <= 0 ||
+        document.getElementById("selling").value === "" ||
+        document.getElementById("labour").value === "" ||
+        document.getElementById("packaging").value === "" ||
+        document.getElementById("transport").value === "" ||
+        labour < 0 ||
+        packaging < 0 ||
+        transport < 0
+    ) {
+
+        alert("Please enter valid production costs");
+
+        return;
+    }
+
+    document.getElementById("summary").innerHTML =
+
+    "Customer: " + document.getElementById("customer").value +
+
+    "<br>Order Number: " + document.getElementById("orderNo").value +
+
+    "<br>Fabric: " + selectedFabric +
+
+    "<br>Quantity: " + document.getElementById("quantity").value;
+
+    showPage("calculator");
+}
+
+
+// CALCULATE PROFIT FUNCTION
+
+function calculate() {
+
+    var quantity = Number(document.getElementById("quantity").value);
+
+    var selling = Number(document.getElementById("selling").value);
+
+    var fabric = Number(document.getElementById("fabric").value);
+
+    var wastage = Number(document.getElementById("wastageValue").value);
+
+    var labour = Number(document.getElementById("labour").value);
+
+    var packaging = Number(document.getElementById("packaging").value);
+
+    var transport = Number(document.getElementById("transport").value);
+
+
+    if(
+
+        document.getElementById("customer").value === "" ||
+
+        document.getElementById("orderNo").value === "" ||
+
+        document.getElementById("quantity").value === "" ||
+
+        document.getElementById("fabric").value === "" ||
+
+        document.getElementById("wastageValue").value === "" ||
+
+        document.getElementById("labour").value === "" ||
+
+        document.getElementById("packaging").value === "" ||
+
+        document.getElementById("transport").value === "" ||
+
+        quantity <= 0 ||
+
+        selling <= 0 ||
+
+        fabric < 0 ||
+
+        wastage < 0 ||
+
+        wastage > 100 ||
+
+        labour < 0 ||
+
+        packaging < 0 ||
+
+        transport < 0
+
+    ) {
+
+        alert("Please enter all details correctly");
+
+        return;
+    }
+
+
+    // TOTAL REVENUE
+
+    var revenue = quantity * selling;
+
+
+    // FABRIC COST WITH WASTAGE
+
+    var fabricCost = quantity * fabric * (1 + wastage / 100);
+
+
+    // OTHER PRODUCTION COSTS
+
+    var otherCost = quantity * (labour + packaging + transport);
+
+
+    // TOTAL COST
+
+    var cost = fabricCost + otherCost;
+
+
+    // PROFIT
+
+    var profit = revenue - cost;
+
+
+    // PROFIT MARGIN
+
+    var margin = (profit / revenue) * 100;
+
+
+    // DECISION
+
+    var decision;
+
+    if(margin >= 15) {
+
+        decision = "ACCEPT";
+
+    } else if(margin < 8) {
+
+        decision = "REJECT";
+
+    } else {
+
+        decision = "REVIEW (Send to Manager)";
+    }
+
+
+    // DISPLAY RESULT
+
+    document.getElementById("result").innerHTML =
+
+    "Revenue: Rs " + revenue.toFixed(2) +
+
+    "<br>Cost: Rs " + cost.toFixed(2) +
+
+    "<br>Profit: Rs " + profit.toFixed(2) +
+
+    "<br>Margin: " + margin.toFixed(2) + "%";
+
+
+    document.getElementById("decision").innerHTML =
+
+    "Decision: " + decision;
+
+}
+
+
+// LOGOUT FUNCTION
+
+function logout() {
+
+    document.getElementById("username").value = "";
+
+    document.getElementById("password").value = "";
+
+    showPage("home");
+}
+
+</script>
+
+</body>
+</html>
